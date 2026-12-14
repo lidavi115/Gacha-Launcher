@@ -14,35 +14,6 @@ public partial class App : Application
             return;
         }
         bool elevated = GachaLauncher.Startup.IsAdministrator();
-        if (e.Args is ["--desktop-smoke"])
-        {
-            if (elevated) { Shutdown(1); return; }
-            // Exercise the real packaged WPF entry point with a private empty
-            // profile. Never open the production store, request UAC or use the
-            // real instance mutex in this test.
-            var temp = Directory.CreateTempSubdirectory("GachaSmoke-");
-            var config = new Configuration(temp.FullName);
-            var test = new Shell(config, config.Load());
-            MainWindow = test;
-            ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            test.ContentRendered += async (_, _) =>
-            {
-                await Task.Delay(150);
-                bool ready = test.IsVisible && test.ActualWidth > 0 && test.ActualHeight > 0 &&
-                    test.FindName("ActionButton") is Button { IsVisible: true, IsEnabled: true };
-                test.Closed += (_, _) =>
-                {
-                    var file = Path.Combine(temp.FullName, "launchers.json");
-                    bool saved = File.Exists(file) && config.Load().Launchers.Count == 0;
-                    File.Delete(file);
-                    temp.Delete();
-                    Shutdown(ready && saved ? 42 : 1);
-                };
-                test.Close();
-            };
-            test.Show();
-            return;
-        }
         bool handoff = elevated && e.Args.FirstOrDefault() == "--handoff";
         try
         {

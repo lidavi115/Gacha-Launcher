@@ -16,7 +16,6 @@
     <Authors>Gacha Gaming</Authors>
     <Description>Gacha Launcher</Description>
   </PropertyGroup>
-  <ItemGroup><InternalsVisibleTo Include="LauncherChecks" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="RecoveryDefaults.json" LogicalName="RecoveryDefaults.json" /></ItemGroup>
   <ItemGroup>
     <Resource Include="..\assets\rocket-white.ico" Link="Icons\rocket-white.ico" />

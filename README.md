@@ -20,7 +20,7 @@ Use Windows x64, PowerShell 7.2 or newer and the .NET 10 SDK.
 
 Run `./build.ps1` for the self-contained app. Run `./build-installer.ps1 -Compiler "C:\path\to\ISCC.exe"` with Inno Setup 6.7.4 for the installer.
 
-Desktop tests are optional and interact with windows. Read the scripts before running them. They are not required to build the app.
+The repository contains application source, required icons and build/installer scripts. Installers contain the app and its runtime dependencies.
 
 ## Limitations
 
