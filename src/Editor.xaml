@@ -1,0 +1,71 @@
+<Window x:Class="GachaLauncher.Editor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource {x:Type Window}}" Width="590" MinWidth="420" MinHeight="280" SizeToContent="Height" MaxHeight="780" WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <DockPanel Margin="26,20">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" IsDefault="True" Content="Save launcher" Click="Save"/>
+            <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="Remove" Content="Remove" Foreground="#FFA8A8" Click="Delete" HorizontalAlignment="Left"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="Launcher details" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                <TextBlock Text="Display name"/><TextBox x:Name="LabelBox" AutomationProperties.Name="Display name"/>
+                <TextBlock Text="Executable"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Browse" Margin="8,4,0,12" Click="Browse"/>
+                    <TextBox x:Name="Exe" IsReadOnly="True" AutomationProperties.Name="Executable" HorizontalScrollBarVisibility="Auto"/>
+                </DockPanel>
+                <TextBlock x:Name="ShortcutDetails" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,12"/>
+                <TextBlock Text="Integration" FontWeight="SemiBold"/>
+                <WrapPanel>
+                    <RadioButton x:Name="EmbedMode" Content="Native embedding"/>
+                    <RadioButton x:Name="DockMode" Content="Simulated docking"/>
+                    <RadioButton x:Name="ExternalMode" Content="External"/>
+                </WrapPanel>
+                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,8">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="Keeps the launcher as a separate window aligned with this app. Recommended for compatibility, especially if native embedding causes blank content or input problems."/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=EmbedMode}" Value="True">
+                                    <Setter Property="Text" Value="Places the launcher inside this app as a child window. Use for closer window integration when the launcher renders correctly and its controls and dialogs work."/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=ExternalMode}" Value="True">
+                                    <Setter Property="Text" Value="Opens the launcher in its own independent window. Use when you prefer separate windows or neither integration method works reliably."/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="Manual window detection" FontWeight="SemiBold"/>
+                <TextBlock Text="If automatic detection fails, open the launcher separately and select its main window. Select the launcher, never a running game." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,5,0,8"/>
+                <WrapPanel>
+                    <Button Content="Identify an open window" Click="Identify"/>
+                    <Button x:Name="ResetDetection" Content="Use automatic detection" Click="ClearDetection" Margin="8,0,0,0"/>
+                </WrapPanel>
+                <TextBlock x:Name="Detection" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,8,0,12"/>
+                <StackPanel x:Name="Recovery"><StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers>
+                    <DataTrigger Binding="{Binding IsChecked, ElementName=ExternalMode}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger>
+                </Style.Triggers></Style></StackPanel.Style>
+                    <TextBlock Text="Restore an integrated launcher on game start" Margin="0,8,0,4"/>
+                    <WrapPanel>
+                        <RadioButton x:Name="Always" Content="Always"/>
+                        <RadioButton x:Name="SelectedOnly" Content="When selected"/>
+                        <RadioButton x:Name="Never" Content="Disabled"/>
+                    </WrapPanel>
+                    <TextBlock Text="Restore settings" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                    <CheckBox x:Name="TrayIconRecovery" Content="Restore launcher from system tray"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Activates the launcher’s tray icon to bring it back. Use if ordinary window restoration fails."/>
+                    <CheckBox x:Name="ReopenTray" Content="Reopen launcher to restore its window"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Runs the launcher shortcut again if its window needs recovery. Use only if reopening brings back the existing launcher. If both are enabled, tray restoration is tried first."/>
+                    <CheckBox x:Name="CloseOnExit" Content="Ask this launcher to exit when Gacha Launcher closes"/>
+                    <TextBlock Text="Launchers that close to the tray may still need a manual exit." TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                </StackPanel>
+                <TextBlock Text="Startup and taskbar" FontWeight="SemiBold" Margin="0,14,0,0"/>
+                <CheckBox x:Name="Auto" Content="Start with Gacha Launcher"/>
+                <CheckBox x:Name="HideEntry" IsEnabled="{Binding IsEnabled, ElementName=Recovery}" Content="Hide individual taskbar entry when integrated"/>
+                <TextBlock Margin="0,10,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Text="Only add launchers you trust. They may run as administrator."/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,48 @@
+<Window x:Class="GachaLauncher.Manual" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource {x:Type Window}}"
+    Title="Gacha Launcher · Manual" Width="650" Height="720" MinWidth="360" MinHeight="280"
+    WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="22"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+            <Setter Property="Margin" Value="0,14,0,8"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="26,12,16,16">
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,12,10,0"
+                Content="Close" IsCancel="True" Style="{StaticResource Primary}"/>
+        <ScrollViewer x:Name="Guide" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Launcher manual">
+            <StackPanel Margin="0,0,18,0">
+                <TextBlock Style="{StaticResource Section}" Text="Add your first launcher"/>
+                <TextBlock>1. Install the official launcher and open it once to finish setup. Click <Bold>+</Bold> and choose its shortcut (.lnk) or executable (.exe) on a local drive. Choose the launcher itself, never the game.</TextBlock>
+                <TextBlock>2. Check the display name, executable, working directory and any shortcut arguments. Use <Bold>Browse</Bold> to change the source. Only add software you trust. Windows may ask for administrator approval.</TextBlock>
+                <TextBlock>3. Leave <Bold>Native embedding</Bold> selected for a first try. Click <Bold>Save launcher</Bold>. Select the sidebar icon to open the launcher and use its own controls to sign in, update or play.</TextBlock>
+                <TextBlock Style="{StaticResource Section}" Text="Manage your sidebar"/>
+                <TextBlock>Drag an icon onto another to reorder. With the keyboard, press Tab to focus an icon, then Ctrl+Up or Ctrl+Down to move it. Select an icon and click the gear to edit its settings. <Bold>Remove</Bold> deletes the sidebar entry and leaves the installed files in place.</TextBlock>
+                <TextBlock Style="{StaticResource Section}" Text="Choose how the window opens"/>
+                <TextBlock><Bold>Native embedding</Bold> places the real launcher inside the app. Try simulated docking if you see black areas, typing fails or controls stop responding after a monitor change.</TextBlock>
+                <TextBlock><Bold>Simulated docking</Bold> keeps a separate window aligned with the app. It can lag briefly during movement. Try this mode if a launcher needs its own top-level window.</TextBlock>
+                <TextBlock><Bold>External</Bold> opens a separate, independent window. Use it if both integrated modes have problems. The launcher handles its own restoration and exit.</TextBlock>
+                <TextBlock Style="{StaticResource Section}" Text="If the tab keeps waiting"/>
+                <TextBlock>Check the system tray and finish any update or sign-in prompt. Open the launcher separately. In Settings, click <Bold>Identify an open window</Bold>, find the main window by its path and size, then click <Bold>Use selected window</Bold> and save. Skip games, updaters and pop-ups.</TextBlock>
+                <TextBlock>This saves a window match for future starts. If an update changes the path, choose <Bold>Use automatic detection</Bold> or identify the window again.</TextBlock>
+                <TextBlock Style="{StaticResource Section}" Text="Restore after game start"/>
+                <TextBlock>Some launchers hide when a game opens. A manual minimize can look the same. <Bold>Always</Bold> allows recovery even on other tabs. <Bold>When selected</Bold> waits for that tab. <Bold>Disabled</Bold> leaves recovery to you.</TextBlock>
+                <TextBlock>Leave both restore options off to try normal window recovery. If that fails, choose the action that works when you do it yourself.</TextBlock>
+                <TextBlock><Bold>Restore launcher from system tray</Bold> tries the launcher’s tray icon. <Bold>Reopen launcher</Bold> runs the saved target again. Use this only if opening the shortcut brings back the existing window without creating a duplicate. With both enabled, the tray comes first.</TextBlock>
+                <TextBlock>If recovery stops, try <Bold>Restore</Bold> or <Bold>Reconnect</Bold> on the tab. Reconnect can start the launcher again.</TextBlock>
+                <TextBlock Style="{StaticResource Section}" Text="Exit, startup and taskbar"/>
+                <TextBlock><Bold>Ask this launcher to exit</Bold> requests a normal close when Gacha Launcher exits. Respond to any confirmation in the launcher. Some launchers stay in the tray. Clear this option to leave the launcher running.</TextBlock>
+                <TextBlock><Bold>Start with Gacha Launcher</Bold> opens the launcher when this app starts. Clear it to start by selecting its icon. This does not change Windows startup.</TextBlock>
+                <TextBlock><Bold>Hide individual taskbar entry</Bold> asks Windows to keep a single taskbar button while integrated. Turn it off if you need the separate button in simulated docking.</TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
