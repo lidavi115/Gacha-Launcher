@@ -30,4 +30,4 @@ This is a personal project shared as-is. Updates, support and acceptance of cont
 
 ## Source and artwork
 
-No open-source license has been selected for this publication. The rocket artwork was supplied during development and its original source and license have not been established. No claim of original authorship is made for that artwork.
+No open-source license has been selected for this publication. The icon is a Royalty-Free Icon from https://thenounproject.com/icon/launcher-1181451/.
